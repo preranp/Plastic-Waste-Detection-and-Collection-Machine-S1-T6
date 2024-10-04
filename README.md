@@ -27,6 +27,14 @@ efficient method is required in order to maintain a green, safe, and healthy env
 </details>
 
 <!-- Third Section -->
+## Functional Block Diagram
+<details>
+  <summary>Detail</summary>
+
+   
+</details>
+
+<!-- Fourth Section -->
 ## Working
 <details>
   <summary>Detail</summary>
@@ -51,7 +59,7 @@ efficient method is required in order to maintain a green, safe, and healthy env
 
 </details>
 
-<!-- Fourth Section -->
+<!-- Fifth Section -->
 ## Logisim Circuit Diagram
 <details>
   <summary>Detail</summary>
@@ -62,7 +70,7 @@ efficient method is required in order to maintain a green, safe, and healthy env
 
 </details>
 
-<!-- Fifth Section -->
+<!-- Sixth Section -->
 ## Verilog Code
 <details>
   <summary>Detail</summary>
