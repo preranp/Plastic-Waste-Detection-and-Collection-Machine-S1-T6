@@ -69,7 +69,6 @@ process to optimize operations.
 <details>
   <summary>Detail</summary>
   ![Block Diagram -S1-T6](https://github.com/user-attachments/assets/2551716c-ec62-407e-93a6-c348ebfe67db)
-  ![image](https://github.com/user-attachments/assets/092017e6-0b0d-4b6d-b347-419540feb654)
 
 
 
