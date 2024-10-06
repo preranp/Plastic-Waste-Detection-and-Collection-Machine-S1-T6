@@ -57,6 +57,7 @@ to change its course when an obstacle is detected.
 ## Functional Block Diagram
 <details>
   <summary>Detail</summary>
+![Block Diagram -S1-T6](https://github.com/user-attachments/assets/40c59e20-27fb-4678-920e-746c3b606d0f)
 
    
 </details>
