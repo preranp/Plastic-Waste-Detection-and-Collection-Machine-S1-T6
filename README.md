@@ -24,33 +24,44 @@
 	
 Motivation: 
 
-Garbage (plastic waste) management poses a huge challenge both
-in industry and in urban areas for most countries over the world.Though today
-there exist several technologies of plastic collection, disposal and recycling, a more
+Garbage (plastic waste) management poses a huge challenge both in industry
+and in urban areas for most countries over the world.The rising number of plastic wastes in
+the world has been impacting negatively, due to lack of proper management of wastes.Though
+today there exist several technologies of plastic collection, disposal and recycling, a more
 efficient method is required in order to maintain a green, safe, and healthy environment.
+
 	
 Problem Statement:
 
-Design and Implementation of a machine using digital circuits that autonomously detect and collect plastic waste in both land and water
-environments.
+Design and Implementation of a efficient machine using digital circuits
+that detects and collects the plastic wastes from the environment.
+
 
 Features:
    
-1.Physical switches manually set the machine into different modes (e.g., searching,
-collecting, returning). Each switch position corresponds to a specific state.
+1.FSM Control: Different states of the machine are controlled, allowing transitions based
+on input and operational conditions.
 
-2.Sequential Motor Control: The sequential control circuit using flip-flops will
-manage the operation of the motors, determining when the robot moves forward,
-turns, or collects waste..
+2.Diagnostic Logic Circuit: Verifies that all the switches and the sensors are functioning properly.
 
-3.Timing for Collection Mechanism: The timing circuit will control how long the
-collection mechanism is activated once plastic waste is detected. This prevents the
-mechanism from running continuously and helps conserve energy while ensuring
-effective collection.
+3.Plastic Detection Switch: Activates the collection mechanism when plastic is detected.
 
-4.Obstacle Detection: A basic obstacle detection system that directs the robot
-to change its course when an obstacle is detected.
+4.Obstacle Detection Switch: Stops the collection and navigates around obstacles.
 
+5.Waste Bin Full Detection: Signals when the collection bin is full, prompting action.
+
+6.Plastic Count Circuit: Counts the pieces of plastic collected to make decisions on collection
+actions.
+
+7.Waste Collection Control Logic: Coordinates the actions that are taken when collecting
+waste.
+
+8.Sequential Timing Circuit for Collection Duration: Manages the duration of the collection
+process to optimize operations.
+
+9.Output Indicators: Provides visual feedback on the robot’s operational status.
+
+10.External Reset Switch: Allows the user to reset the system when needed.
 </details>
 
 <!-- Third Section -->
