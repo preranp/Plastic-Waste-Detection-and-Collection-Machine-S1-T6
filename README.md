@@ -125,7 +125,7 @@ process to optimize operations.
 
   1. Digital Design (3rd Ed) Morris Mano.pdf
 
-  2 . https://www.ijert.org/design-and-development-of-an-affordableocean-waste-collecting-robot
+  2 . https://www.ijert.org/design-and-development-of-an-affordable-ocean-waste-collecting-robot
 
 
 
