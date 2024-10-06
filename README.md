@@ -45,11 +45,6 @@ efficient method is required in order to maintain a green, safe, and healthy env
 ### DESIGN:
 
 
-### Flowchart
-
-
-
- ---
 
 ### Truth Table:
 
