@@ -20,7 +20,9 @@
 ## Abstract
 <details>
   <summary>Detail</summary>
+	
 Motivation: 
+
 Garbage (plastic waste) management poses a huge challenge both
 in industry and in urban areas for most countries over the world.Though today
 there exist several technologies of plastic collection, disposal and recycling, a more
