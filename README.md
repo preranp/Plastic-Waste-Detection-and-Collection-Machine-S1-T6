@@ -20,10 +20,24 @@
 ## Abstract
 <details>
   <summary>Detail</summary>
-   Garbage (plastic waste) management poses a huge challenge both
+  Motivation: Garbage (plastic waste) management poses a huge challenge both
 in industry and in urban areas for most countries over the world.Though today
 there exist several technologies of plastic collection, disposal and recycling, a more
-efficient method is required in order to maintain a green, safe, and healthy environment.
+efficient method is required in order to maintain a green, safe, and healthy environment.
+2. Problem Statement: Design and Implementation of a machine using digital circuits that autonomously detect and collect plastic waste in both land and water
+environments.
+3. Features:
+1.Physical switches manually set the machine into different modes (e.g., searching,
+collecting, returning). Each switch position corresponds to a specific state.
+2.Sequential Motor Control: The sequential control circuit using flip-flops will
+manage the operation of the motors, determining when the robot moves forward,
+turns, or collects waste..
+3.Timing for Collection Mechanism: The timing circuit will control how long the
+collection mechanism is activated once plastic waste is detected. This prevents the
+mechanism from running continuously and helps conserve energy while ensuring
+effective collection.
+4. Obstacle Detection: A basic obstacle detection system that directs the robot
+to change its course when an obstacle is detected.
 </details>
 
 <!-- Third Section -->
