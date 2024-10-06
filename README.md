@@ -42,7 +42,7 @@ Features:
 1.FSM Control: Different states of the machine are controlled, allowing transitions based
 on input and operational conditions.
 
-2.Diagnostic Logic Circuit: Verifies that all the switches and the sensors are functioning properly.
+2.Diagnostic Logic Circuit: Verifies that all the switches and the sensors are functioning properly.
 
 3.Plastic Detection Switch: Activates the collection mechanism when plastic is detected.
 
