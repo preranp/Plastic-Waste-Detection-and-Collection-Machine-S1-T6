@@ -48,8 +48,9 @@ collection mechanism is activated once plastic waste is detected. This prevents 
 mechanism from running continuously and helps conserve energy while ensuring
 effective collection.
 
-4. Obstacle Detection: A basic obstacle detection system that directs the robot
+4.Obstacle Detection: A basic obstacle detection system that directs the robot
 to change its course when an obstacle is detected.
+
 </details>
 
 <!-- Third Section -->
