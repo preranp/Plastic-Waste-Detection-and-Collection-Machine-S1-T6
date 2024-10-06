@@ -68,7 +68,7 @@ process to optimize operations.
 ## Functional Block Diagram
 <details>
   <summary>Detail</summary>
-![Block Diagram -S1-T6](https://github.com/user-attachments/assets/2551716c-ec62-407e-93a6-c348ebfe67db)
+  ![Block Diagram -S1-T6](https://github.com/user-attachments/assets/2551716c-ec62-407e-93a6-c348ebfe67db)
 
 
    
