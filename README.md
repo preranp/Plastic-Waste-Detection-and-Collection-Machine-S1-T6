@@ -68,7 +68,7 @@ process to optimize operations.
 ## Functional Block Diagram
 <details>
   <summary>Detail</summary>
-  <img src="Snapshots/dds.jpg">
+  <img src="Snapshots/image.jpg">
 
 
 
