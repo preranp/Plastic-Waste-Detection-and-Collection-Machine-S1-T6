@@ -128,6 +128,8 @@ process to optimize operations.
 
   2 . https://www.ijert.org/design-and-development-of-an-affordable-ocean-waste-collecting-robot
 
+  3.https://msaeng.journals.ekb.eg/article_291921_6243c0e60054f2220e61704c327b78a1.pdf
+
 
 
 
