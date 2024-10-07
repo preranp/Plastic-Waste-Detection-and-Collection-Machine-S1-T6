@@ -126,6 +126,8 @@ process to optimize operations.
 
   1. Digital Design (3rd Ed) Morris Mano.pdf
 
+     https://ia800607.us.archive.org/3/items/DigitalLogicAndComputerDesignByM.MorrisMano2ndEdition/Digital%20Logic%20And%20Computer%20Design%20By%20M.%20Morris%20Mano%20%282nd%20Edition%29.pdf
+
   2 . https://www.ijert.org/design-and-development-of-an-affordable-ocean-waste-collecting-robot
 
   3.https://msaeng.journals.ekb.eg/article_291921_6243c0e60054f2220e61704c327b78a1.pdf
