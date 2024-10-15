@@ -100,7 +100,7 @@ process to optimize operations.
 <details>
   <summary>Detail</summary>
 
-<img src="">
+<img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/S1-T6_logism.png">
  
   
 
