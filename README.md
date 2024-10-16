@@ -5,15 +5,22 @@
 <details>
   <summary>Detail</summary>
 
-  > Semester: 3rd Sem B. Tech. CSE
+## Semester: 3rd Sem B. Tech. CSE
+## Section: S1
 
-  > Section: S1
+### Members
+- **Member-1**: Datta L  
+  - **Roll No**: 231CS119  
+  - **Email**: [datta.231cs119@nitk.edu.in](mailto:datta.231cs119@nitk.edu.in)
 
-  > Member-1: Datta L , 231CS119 , datta.231cs119@nitk.edu.in 
+- **Member-2**: Malla Chaitanya  
+  - **Roll No**: 231CS134  
+  - **Email**: [mallachaitanya.231cs134@nitk.edu.in](mailto:mallachaitanya.231cs134@nitk.edu.in)
 
-  > Member-2: Malla Chaitanya , 231CS134 , mallachaitanya.231cs134@nitk.edu.in
+- **Member-3**: Preran P  
+  - **Roll No**: 231CS145  
+  - **Email**: [preranp.231cs145@nitk.edu.in](mailto:preranp.231cs145@nitk.edu.in)
 
-  > Member-3: Preran P , 231CS145 , preranp.231cs145@nitk.edu.in
 </details>
 
 <!-- Second Section -->
@@ -22,46 +29,51 @@
   <summary>Detail</summary>
   
 	
-Motivation: 
+# Motivation
 
-Garbage (plastic waste) management poses a huge challenge both in industry
-and in urban areas for most countries over the world.The rising number of plastic wastes in
-the world has been impacting negatively, due to lack of proper management of wastes.Though
-today there exist several technologies of plastic collection, disposal and recycling, a more
-efficient method is required in order to maintain a green, safe, and healthy environment.
+Garbage (plastic waste) management poses a huge challenge both in industry and in urban areas for most countries around the world. The rising number of plastic wastes has a negative impact due to the lack of proper management. Although several technologies for plastic collection, disposal, and recycling exist today, a more efficient method is required to maintain a green, safe, and healthy environment.
 
-	
-Problem Statement:
+# Problem Statement
 
-Design and Implementation of a efficient machine using digital circuits
-that detects and collects the plastic wastes from the environment.
+Design and implementation of an efficient machine using digital circuits that detects and collects plastic waste from the environment.
+# Features
 
+1. **Plastic Detection and Collection**
+   - Detects the presence of plastic items and initiates the collection process.
 
-Features:
-   
-1.FSM Control: Different states of the machine are controlled, allowing transitions based
-on input and operational conditions.
+2. **Plastic Count**
+   - Monitors and counts the number of plastic items collected using a dedicated counting circuit.
 
-2.Diagnostic Logic Circuit: Verifies that all the switches and the sensors are functioning properly.
+3. **Bin Full Detection**
+   - Identifies when the collection bin is full and halts the collection process, activating the Bin Full LED, if bin emptied then resets the system.
 
-3.Plastic Detection Switch: Activates the collection mechanism when plastic is detected.
+4. **Obstacle Detection**
+   - Detects obstacles in the collection path and pauses the collection process to prevent damage.
 
-4.Obstacle Detection Switch: Stops the collection and navigates around obstacles.
+5. **Self-Diagnostic System**
+   - Verifies the system’s readiness by checking that plastic detection is functioning, whether the inputs and the states are properly working.
 
-5.Waste Bin Full Detection: Signals when the collection bin is full, prompting action.
+6. **Finite State Machine (FSM) Control**
+   - Manages transitions between the different states: Idle, Collecting, Bin Full, and Obstacle.
 
-6.Plastic Count Circuit: Counts the pieces of plastic collected to make decisions on collection
-actions.
+7. **Sequential Timing**
+   - Implements timing control to regulate the duration of the collection process.
 
-7.Waste Collection Control Logic: Coordinates the actions that are taken when collecting
-waste.
+8. **User Feedback (LED Indicators)**
+   - Provides visual feedback to the user about the system status through LEDs for Bin Full and Obstacle detection.
 
-8.Sequential Timing Circuit for Collection Duration: Manages the duration of the collection
-process to optimize operations.
+9. **7-Segment Display for Plastic Count**
+   - Displays the current count of collected plastic items on a 7-segment display.
 
-9.Output Indicators: Provides visual feedback on the robot’s operational status.
+10. **External Reset**
+    - Allows for an external reset of the system to clear current states and restart the operation.
 
-10.External Reset Switch: Allows the user to reset the system when needed.
+11. **Collection Active Control**
+    - Determines when the collection mechanism should be active based on system conditions (e.g., Bin Full, Obstacle).
+
+12. **Diagnostic Output Indicator**
+    - Indicates the status of the self-diagnostic check (system ready or not).
+
 </details>
 
 <!-- Third Section -->
@@ -82,16 +94,17 @@ process to optimize operations.
 
    ### DESCRIPTION
 
+# Plastic Collection System
+
 The Plastic Collection System is designed to automate the collection of plastic items while handling various real-world challenges such as detecting obstacles, monitoring bin capacity, and performing self-diagnostics to ensure optimal operation. Below is a step-by-step description of how the system works:
 
-1. System Initialization
+## 1. System Initialization
 
 When the system is powered on, it remains in an idle state.
 
 An external reset button can be used to reset the system and initialize all counters and internal states to their default values.
 
-
-2. Plastic Detection and Collection
+## 2. Plastic Detection and Collection
 
 The system constantly monitors for plastic detection using a sensor.
 
@@ -99,24 +112,21 @@ When a plastic item is detected, and the system passes the self-diagnostic check
 
 In the COLLECTING state, the collection mechanism becomes active, and the plastic count increases with each detected item.
 
-
-3. Plastic Count and Display
+## 3. Plastic Count and Display
 
 The plastic count circuit tracks the number of plastic items collected and stores the count in a 4-bit register.
 
 This count is then displayed on a 7-segment display so that the current count is always visible to the user.
 
-
-4. Bin Full Detection
+## 4. Bin Full Detection
 
 As the plastic count increases, the system continuously checks if the bin is full. The bin full detection circuit compares the current plastic count with the bin's capacity (e.g., 10 items).
 
-Once the plastic count reaches the bin’s capacity, the bin_full signal is asserted.
+Once the plastic count reaches the bin’s capacity, the `bin_full` signal is asserted.
 
 The system transitions to the BIN FULL state, halting the collection process, and lighting up the Bin Full LED to indicate that the bin needs to be emptied.
 
-
-5. Obstacle Detection and Handling
+## 5. Obstacle Detection and Handling
 
 The system also monitors for obstacles using sensors.
 
@@ -126,88 +136,49 @@ In this state, the collection process is paused, and the Obstacle LED is lit to 
 
 Once the obstacle is cleared, the system returns to the IDLE state, ready to resume normal operation.
 
-
-6. Self-Diagnostic Check
+## 6. Self-Diagnostic Check
 
 The system performs a self-diagnostic check using the Self-Diagnostic module. This check ensures that:
 
-Plastic detection is functional.
+- Plastic detection is functional.
+- No obstacle is detected.
+- The bin is not full.
 
-No obstacle is detected.
-
-The bin is not full.
-
-
-The result of this check is output as the system_ready signal. If all conditions are satisfied, the system is ready for operation, and the self_diagnostic_active signal becomes high.
+The result of this check is output as the `system_ready` signal. If all conditions are satisfied, the system is ready for operation, and the `self_diagnostic_active` signal becomes high.
 
 If any condition fails, the system does not proceed with collection, preventing issues during operation.
 
-
-7. Finite State Machine (FSM) Control
+## 7. Finite State Machine (FSM) Control
 
 The system’s logic is controlled by a Finite State Machine (FSM) with the following states:
 
-IDLE: The system waits for plastic detection.
-
-COLLECTING: The system actively collects plastic and increments the plastic count.
-
-OBSTACLE: Collection is paused due to an obstacle. The system waits until the obstacle is cleared.
-
-BIN FULL: The system halts collection because the bin is full.
-
-DIAGNOSTIC: The system performs self-diagnostic checks to ensure everything is working properly.
-
+- **IDLE**: The system waits for plastic detection.
+- **COLLECTING**: The system actively collects plastic and increments the plastic count.
+- **OBSTACLE**: Collection is paused due to an obstacle. The system waits until the obstacle is cleared.
+- **BIN FULL**: The system halts collection because the bin is full.
 
 Transitions between these states occur based on the conditions mentioned above, ensuring smooth operation.
 
-
-8. Sequential Timing
+## 8. Sequential Timing
 
 A timing mechanism ensures that the collection process is regulated, controlling the duration of each collection operation.
 
 The Sequential Timing Circuit is activated during the COLLECTING state to ensure that the collection mechanism stops after a predefined amount of time or based on external events (such as an obstacle).
 
-
-9. Collection Control Logic
+## 9. Collection Control Logic
 
 The system uses control logic to determine when the collection mechanism should be active or inactive based on inputs such as obstacle detection, bin full status, and system readiness.
 
 If any adverse conditions are detected (e.g., bin full, obstacle), the collection mechanism is deactivated to prevent further issues.
 
-
-10. User Feedback and Indicators
+## 10. User Feedback and Indicators
 
 LED Indicators provide feedback to the user on the system’s status:
 
-Bin Full LED lights up when the bin is full.
+- Bin Full LED lights up when the bin is full.
+- Obstacle LED lights up when an obstacle is detected.
+- The 7-segment display shows the current number of plastic items collected.
 
-Obstacle LED lights up when an obstacle is detected.
-
-The 7-segment display shows the current number of plastic items collected.
-
-
-
-
----
-
-Summary of Operation:
-
-1. Idle State: The system waits for plastic detection.
-
-
-2. Plastic Detected: Transitions to Collecting and increments the plastic count.
-
-
-3. Bin Full: Stops collection and indicates that the bin is full.
-
-
-4. Obstacle Detected: Pauses collection and waits until the obstacle is cleared.
-
-
-5. Self-Diagnostic: Ensures the system is ready for operation, checking all critical components.
-
-
-6. Visual Feedback: Provides real-time information to the user through LEDs and a 7-segment display.
 ### DESIGN:
 
 The Plastic Collection System you described requires a combination of sensors, logic circuits, finite state machines (FSMs), and display elements. Here's a breakdown of the design for each part, with suggestions on how to approach the circuit design.
