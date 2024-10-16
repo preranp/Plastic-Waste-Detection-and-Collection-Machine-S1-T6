@@ -35,7 +35,7 @@ Garbage (plastic waste) management poses a huge challenge both in industry and i
 
 # Problem Statement
 
-Design and implementation of an efficient machine using digital circuits that detects and collects plastic waste from the environment.
+Design and implementation of an efficient machine using digital circuits that detects and collects plastic waste from the environment, handling various real world challenges.
 # Features
 
 1. **Plastic Detection and Collection**
@@ -51,7 +51,7 @@ Design and implementation of an efficient machine using digital circuits that de
    - Detects obstacles in the collection path and pauses the collection process to prevent damage.
 
 5. **Self-Diagnostic System**
-   - Verifies the system’s readiness by checking that plastic detection is functioning, whether the inputs and the states are properly working.
+   - Verifies the system’s readiness and enables active collection by checking that plastic detection is functioning, obstacle is not detected and bin is not full.
 
 6. **Finite State Machine (FSM) Control**
    - Manages transitions between the different states: Idle, Collecting, Bin Full, and Obstacle.
@@ -122,7 +122,7 @@ This count is then displayed on a 7-segment display so that the current count is
 
 As the plastic count increases, the system continuously checks if the bin is full. The bin full detection circuit compares the current plastic count with the bin's capacity (e.g., 10 items).
 
-Once the plastic count reaches the bin’s capacity, the `bin_full` signal is asserted.
+Once the plastic count reaches the bin’s capacity, the bin_full signal is asserted.
 
 The system transitions to the BIN FULL state, halting the collection process, and lighting up the Bin Full LED to indicate that the bin needs to be emptied.
 
@@ -144,7 +144,7 @@ The system performs a self-diagnostic check using the Self-Diagnostic module. Th
 - No obstacle is detected.
 - The bin is not full.
 
-The result of this check is output as the `system_ready` signal. If all conditions are satisfied, the system is ready for operation, and the `self_diagnostic_active` signal becomes high.
+The result of this check is output as the `system_ready` signal. If all conditions are satisfied, the system is ready for operation.
 
 If any condition fails, the system does not proceed with collection, preventing issues during operation.
 
@@ -175,6 +175,8 @@ If any adverse conditions are detected (e.g., bin full, obstacle), the collectio
 
 LED Indicators provide feedback to the user on the system’s status:
 
+- System Ready LED lights up when self diagnostic is successful.
+- COLLECTION active LED lights up when collection is feasible.
 - Bin Full LED lights up when the bin is full.
 - Obstacle LED lights up when an obstacle is detected.
 - The 7-segment display shows the current number of plastic items collected.
@@ -277,16 +279,16 @@ Control Logic Block: Manages the overall system logic.
     - `1` if an obstacle is detected
     - `0` otherwise
 
-- **Bin_Full (B)**: 
+- **Bin_Full (BF)**: 
   - **Description**: Indicates if the bin is full.
   - **Value**: 
     - `1` if the bin is full
     - `0` otherwise
 
-- **System_Ready (R)**: 
+- **Self-diagnostic check (R)**: 
   - **Description**: Indicates if the system passes the self-diagnostic check.
   - **Value**: 
-    - `1` if the system is ready
+    - `1` if the system does self diagnosis.
     - `0` otherwise
 
 - **Reset (RST)**: 
@@ -310,7 +312,6 @@ Control Logic Block: Manages the overall system logic.
     - `Collecting`
     - `Obstacle`
     - `Bin Full`
-    - `Diagnostic`
 
 - **Plastic_Count_Display (PCD)**: 
   - **Description**: Current count of collected plastic items displayed on the 7-segment display.
@@ -337,7 +338,7 @@ Control Logic Block: Manages the overall system logic.
 
 # Truth Table for Plastic Collection System
 
-| RST | P | O | B | BE | R | S (State)       | PCD (Display) | BLED (Bin LED) | OLED (Obstacle LED) | CMA (Collect Active) |
+| RST | P | O | BF | BE | R | S (State)       | PCD (Display) | BLED (Bin LED) | OLED (Obstacle LED) | CMA (Collect Active) |
 |-----|---|---|---|----|---|-----------------|---------------|----------------|---------------------|----------------------|
 | 1   | X | X | X | X  | X | **Reset**       | 0             | 0              | 0                   | 0                    |
 | 0   | X | X | X | X  | 0 | **Idle**  | 0             | 0              | 0                   | 0                    |
@@ -352,17 +353,17 @@ Control Logic Block: Manages the overall system logic.
 
 1. **Reset (RST = 1):** The system resets everything (plastic count, LEDs, and mechanisms). After resetting, the state goes back to the **Idle** state.
    
-2. **Diagnostic (R = 0):** If the system fails the self-diagnostic check, it remains in the **Diagnostic** state, preventing collection. When diagnostic passes (R = 1), the system enters the **Idle** state.
+2. **Diagnostic (R = 0):** If the system fails the self-diagnostic check, it prevents collection and the system remains in the **Idle** state.
 
-3. **Idle (P = 0, O = 0, B = 0):** In the **Idle** state, the system waits for plastic detection. The 7-segment display shows the current count, and the collection mechanism is inactive.
+3. **Idle (P = 0, O = 0, BF = 0):** In the **Idle** state, the system waits for plastic detection. The 7-segment display shows the current count, and the collection mechanism is inactive.
 
-4. **Collecting (P = 1, O = 0, B = 0):** When plastic is detected, the system transitions to the **Collecting** state. The collection mechanism becomes active, and the plastic count increases.
+4. **Collecting (P = 1, O = 0, BF = 0):** When plastic is detected, the system transitions to the **Collecting** state. The collection mechanism becomes active, and the plastic count increases.
 
 5. **Obstacle Detected (O = 1):** If an obstacle is detected, the system moves to the **Obstacle** state. The collection process is paused, the **Obstacle LED** turns on, and the system waits for the obstacle to be cleared.
 
-6. **Bin Full (B = 1):** If the plastic count reaches the bin's maximum capacity, the system enters the **Bin Full** state. The **Bin Full LED** lights up, and the collection process stops.
+6. **Bin Full (BF = 1):** If the plastic count reaches the bin's maximum capacity, the system enters the **Bin Full** state. The **Bin Full LED** lights up, and the collection process stops.
 
-7. **Bin Emptied (B = 1, BE = 1):** Once the bin is emptied, the system resets the plastic count to zero and returns to the **Idle** state, ready to begin collection again.
+7. **Bin Emptied (BF = 1, BE = 1):** Once the bin is emptied, the system resets the plastic count to zero and returns to the **Idle** state, ready to begin collection again.
 
 
 
