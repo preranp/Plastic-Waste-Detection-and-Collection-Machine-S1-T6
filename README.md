@@ -110,6 +110,9 @@ process to optimize operations.
 ## Verilog Code
 <details>
   <summary>Detail</summary>
+
+
+``` 
 // PLASTIC WASTE DETECTION AND COLLECTION SYSTEM
 //S1_T6
 //1. 231CS119 , Datta L , datta.231cs19@nitk.edu.in , 8431468861
@@ -367,11 +370,12 @@ module Seven_Segment_Decoder(
         endcase
     end
 endmodule 
-	
+```	
 
 ---
 ### Test bench File
-	
+
+```
 // PLASTIC WASTE DETECTION AND COLLECTION SYSTEM
 //S1_T6
 //1. 231CS119 , Datta L , datta.231cs19@nitk.edu.in , 8431468861
@@ -511,6 +515,8 @@ module Plastic_Collection_System_tb;
         $finish;
     end
 endmodule
+
+```
 
 
  </details>
