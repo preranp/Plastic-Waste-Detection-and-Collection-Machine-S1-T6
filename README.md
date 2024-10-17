@@ -252,9 +252,33 @@ This system is designed to efficiently collect plastic items while ensuring oper
 <details>
   <summary>Detail</summary>
 
-<img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/S1-T6_logism.png">
+# Main circuit
+
+<img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/S1-T6_logisim.jpg">
  
-  
+# FSM Control Module
+
+<img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/fsm%20control.png">
+
+# Sequential Timing Module
+
+<img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/sequential%20timing%20circuit.png">
+
+# Plastic Counter Module
+
+<img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/counter%20logic.png">
+
+# Self-Diagnostic Module
+
+<img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/self%20diagnostic%20logic.png">
+
+# Bin Full detection Module
+
+<img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/bin%20full%20detection%20logic.png">
+
+# Collection Active Module
+
+<img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/collection%20active%20logic.png">
 
 </details>
 
