@@ -94,247 +94,113 @@ Design and implementation of an efficient machine using digital circuits that de
 
    ### DESCRIPTION
 
+<details>
+  <summary>Detail</summary>
+
 # Plastic Collection System
 
-The Plastic Collection System is designed to automate the collection of plastic items while handling various real-world challenges such as detecting obstacles, monitoring bin capacity, and performing self-diagnostics to ensure optimal operation. Below is a step-by-step description of how the system works:
+The Plastic Collection System automates the collection of plastic items while addressing challenges like obstacle detection, bin capacity monitoring, and self-diagnostics. Below is a brief overview of the system's functionality:
 
-## 1. System Initialization
+## System Overview
 
-When the system is powered on, it remains in an idle state.
+1. **Initialization**: The system starts in an idle state, and an external reset button initializes all counters and states.
 
-An external reset button can be used to reset the system and initialize all counters and internal states to their default values.
+2. **Plastic Detection**: Constantly monitors for plastic items using a sensor. On detection, if self-diagnostics pass, the system transitions to the COLLECTING state, activating the collection mechanism and incrementing the plastic count.
 
-## 2. Plastic Detection and Collection
+3. **Plastic Count Display**: A 4-bit register tracks collected plastics, displayed on a 7-segment display for user visibility.
 
-The system constantly monitors for plastic detection using a sensor.
+4. **Bin Full Detection**: Continuously checks if the bin is full by comparing the count with its capacity. When full, the system transitions to the BIN FULL state, halting collection and lighting the Bin Full LED.
 
-When a plastic item is detected, and the system passes the self-diagnostic checks, the system transitions from the IDLE state to the COLLECTING state.
+5. **Obstacle Handling**: Monitors for obstacles. If detected, the system pauses collection, transitions to the OBSTACLE state, and lights the Obstacle LED. Returns to IDLE after the obstacle is cleared.
 
-In the COLLECTING state, the collection mechanism becomes active, and the plastic count increases with each detected item.
+6. **Self-Diagnostics**: Ensures functionality by checking for plastic detection, obstacles, and bin status. The system_ready signal determines if the system can operate.
 
-## 3. Plastic Count and Display
+7. **Finite State Machine (FSM)**: Controls states (IDLE, COLLECTING, OBSTACLE, BIN FULL) based on conditions, ensuring smooth operation.
 
-The plastic count circuit tracks the number of plastic items collected and stores the count in a 4-bit register.
+8. **Sequential Timing**: Regulates collection duration and stops the mechanism after a predefined time or due to external events.
 
-This count is then displayed on a 7-segment display so that the current count is always visible to the user.
+9. **Collection Control Logic**: Manages the collection mechanism's activation based on obstacle detection, bin status, and system readiness.
 
-## 4. Bin Full Detection
-
-As the plastic count increases, the system continuously checks if the bin is full. The bin full detection circuit compares the current plastic count with the bin's capacity (e.g., 10 items).
-
-Once the plastic count reaches the bin’s capacity, the bin_full signal is asserted.
-
-The system transitions to the BIN FULL state, halting the collection process, and lighting up the Bin Full LED to indicate that the bin needs to be emptied.
-
-## 5. Obstacle Detection and Handling
-
-The system also monitors for obstacles using sensors.
-
-If an obstacle is detected during collection, the system transitions to the OBSTACLE state.
-
-In this state, the collection process is paused, and the Obstacle LED is lit to indicate that an obstacle is preventing further collection.
-
-Once the obstacle is cleared, the system returns to the IDLE state, ready to resume normal operation.
-
-## 6. Self-Diagnostic Check
-
-The system performs a self-diagnostic check using the Self-Diagnostic module. This check ensures that:
-
-- Plastic detection is functional.
-- No obstacle is detected.
-- The bin is not full.
-
-The result of this check is output as the `system_ready` signal. If all conditions are satisfied, the system is ready for operation.
-
-If any condition fails, the system does not proceed with collection, preventing issues during operation.
-
-## 7. Finite State Machine (FSM) Control
-
-The system’s logic is controlled by a Finite State Machine (FSM) with the following states:
-
-- **IDLE**: The system waits for plastic detection.
-- **COLLECTING**: The system actively collects plastic and increments the plastic count.
-- **OBSTACLE**: Collection is paused due to an obstacle. The system waits until the obstacle is cleared.
-- **BIN FULL**: The system halts collection because the bin is full.
-
-Transitions between these states occur based on the conditions mentioned above, ensuring smooth operation.
-
-## 8. Sequential Timing
-
-A timing mechanism ensures that the collection process is regulated, controlling the duration of each collection operation.
-
-The Sequential Timing Circuit is activated during the COLLECTING state to ensure that the collection mechanism stops after a predefined amount of time or based on external events (such as an obstacle).
-
-## 9. Collection Control Logic
-
-The system uses control logic to determine when the collection mechanism should be active or inactive based on inputs such as obstacle detection, bin full status, and system readiness.
-
-If any adverse conditions are detected (e.g., bin full, obstacle), the collection mechanism is deactivated to prevent further issues.
-
-## 10. User Feedback and Indicators
-
-LED Indicators provide feedback to the user on the system’s status:
-
-- System Ready LED lights up when self diagnostic is successful.
-- COLLECTION active LED lights up when collection is feasible.
-- Bin Full LED lights up when the bin is full.
-- Obstacle LED lights up when an obstacle is detected.
-- The 7-segment display shows the current number of plastic items collected.
+10. **User Feedback**: LED indicators show system status:
+    - **System Ready**: Indicates successful diagnostics.
+    - **Collection Active**: Indicates collection feasibility.
+    - **Bin Full**: Lights up when the bin is full.
+    - **Obstacle**: Lights up when an obstacle is detected.
+    - **7-Segment Display**: Shows the current plastic count.
+</details>
 
 ### DESIGN:
+<details>
+  <summary>Detail</summary>
 
-The Plastic Collection System you described requires a combination of sensors, logic circuits, finite state machines (FSMs), and display elements. Here's a breakdown of the design for each part, with suggestions on how to approach the circuit design.
+### 1. System Initialization
+- **Components:** External Reset Button, Flip-Flop
+- **Purpose:** Resets counters and FSM to an idle state at startup.
 
-1. System Initialization
-Components: External Reset Button, Flip-Flop
-Purpose: To reset all the counters and the FSM state to an idle state when the system starts.
-Design:
-Use an external push button connected to a flip-flop (D flip-flop or SR flip-flop) to reset all the other counters and registers.
-The reset signal will initialize the FSM to the idle state and clear the plastic count register.
-2. Plastic Detection and Collection
-Components: Plastic Sensor, AND Gate, Flip-Flops (for FSM), Counter
-Purpose: Detect plastic using a sensor and transition from the IDLE state to the COLLECTING state.
-Design:
-Use a switch or sensor to simulate plastic detection.
-Input to an AND gate that also takes the self-diagnostic check signal (system_ready).
-The AND gate’s output will transition the FSM to the COLLECTING state, and the plastic counter will increment.
-3. Plastic Count and 7-Segment Display
-Components: 4-bit Counter, 7-Segment Decoder
-Purpose: Store and display the plastic count.
-Design:
-Use a 4-bit counter to track the number of plastic items collected.
-The counter output is connected to a 7-segment decoder (BCD to 7-segment decoder IC such as 7447) for display.
-Since your 7-segment display is active-low, ensure the decoder is designed accordingly.
-4. Bin Full Detection
-Components: Comparator, LED Indicator
-Purpose: Compare the plastic count with a predefined maximum and light up the bin full LED.
-Design:
-Use a 4-bit comparator to compare the plastic count (from the counter) with a preset value (e.g., 10).
-If the count matches or exceeds this value, the comparator’s output lights up the "Bin Full" LED and disables the collection mechanism by sending a signal to the FSM to transition to the BIN FULL state.
-5. Obstacle Detection and Handling
-Components: Obstacle Sensor, Flip-Flops (FSM)
-Purpose: Detect obstacles and transition to the OBSTACLE state.
-Design:
-Use a switch or sensor to simulate obstacle detection.
-This sensor’s output will transition the FSM to the OBSTACLE state, pausing collection.
-Once the obstacle is cleared (sensor deactivated), the FSM transitions back to the IDLE state.
-6. Self-Diagnostic Check
-Components: AND/OR Gates, Diagnostic Logic
-Purpose: Ensure the system is ready for operation before starting the collection.
-Design:
-Use logic gates (AND/OR) to combine signals from the plastic sensor, obstacle sensor, and bin full detector to determine if the system is ready.
-The output of this logic will be the system_ready signal, which enables or disables the collection process.
-7. FSM Control
-Components: FSM, Flip-Flops, State Transitions
-Purpose: Control the state transitions based on inputs (plastic detected, bin full, obstacle detected, etc.).
-Design:
-The FSM will have states like IDLE, COLLECTING, BIN FULL, OBSTACLE, and DIAGNOSTIC.
-Use flip-flops (D flip-flops are commonly used) to store the current state.
-Logic gates will be used to define the transition conditions between states (e.g., from COLLECTING to OBSTACLE when an obstacle is detected).
-8. Sequential Timing Circuit
-Components: Timer (e.g., Counter), Flip-Flop
-Purpose: Ensure that the collection process is active for a defined period.
-Design:
-Use a timer circuit that triggers when the system is in the COLLECTING state.
-After a set duration (or based on external events), the timer disables the collection process, transitioning the FSM back to IDLE.
-9. Collection Control Logic
-Components: AND/OR Gates, Flip-Flops
-Purpose: Manage the activation and deactivation of the collection mechanism based on various inputs (e.g., bin full, obstacle).
-Design:
-The collection mechanism will only be activated if the system is ready (system_ready), no obstacles are detected, and the bin is not full.
-Use AND gates to combine these signals and control the FSM transitions.
-10. User Feedback and Indicators
-Components: LEDs, 7-Segment Display
-Purpose: Provide feedback to the user about the system's status.
-Design:
-LEDs connected to the bin full and obstacle detection outputs.
-The 7-segment display shows the plastic count.
-Full Circuit Diagram Design
-This design involves the following key blocks:
+### 2. Plastic Detection and Collection
+- **Components:** Plastic Sensor, AND Gate, Flip-Flops (FSM), Counter
+- **Purpose:** Detects plastic and transitions from IDLE to COLLECTING state.
 
-FSM Block: Controls transitions between states.
-Plastic Detection Block: Detects plastic and increments the counter.
-7-Segment Display Block: Displays the count of collected plastic.
-Bin Full Block: Monitors if the bin is full and halts the system.
-Obstacle Detection Block: Pauses collection if an obstacle is detected.
-Self-Diagnostic Block: Ensures the system is ready for operation.
-Sequential Timing Block: Regulates collection timing.
-Control Logic Block: Manages the overall system logic.
+### 3. Plastic Count and Display
+- **Components:** 4-bit Counter, 7-Segment Decoder
+- **Purpose:** Tracks and displays the plastic count using an active-low 7-segment display.
+
+### 4. Bin Full Detection
+- **Components:** Comparator, LED Indicator
+- **Purpose:** Compares plastic count against a maximum value to signal when the bin is full.
+
+### 5. Obstacle Detection and Handling
+- **Components:** Obstacle Sensor, Flip-Flops (FSM)
+- **Purpose:** Detects obstacles and transitions FSM to OBSTACLE state, pausing collection.
+
+### 6. Self-Diagnostic Check
+- **Components:** AND/OR Gates
+- **Purpose:** Ensures system readiness by combining signals from various sensors.
+
+### 7. FSM Control
+- **Components:** FSM, Flip-Flops
+- **Purpose:** Manages state transitions based on sensor inputs (plastic detected, bin full, obstacles).
+
+### 8. Sequential Timing Circuit
+- **Components:** Timer, Flip-Flop
+- **Purpose:** Activates collection for a defined period before transitioning back to IDLE.
+
+### 9. Collection Control Logic
+- **Components:** AND/OR Gates, Flip-Flops
+- **Purpose:** Activates the collection mechanism based on readiness, obstacles, and bin status.
+
+### 10. User Feedback and Indicators
+- **Components:** LEDs, 7-Segment Display
+- **Purpose:** Provides real-time feedback on system status (bin full, obstacles, plastic count).
+
+## Conclusion
+This system is designed to efficiently collect plastic items while ensuring operational reliability through comprehensive monitoring and control mechanisms.
+
+---
+</details>
 
 ### Truth Table:
+<details>
+  <summary>Detail</summary>
 
-# Input and Output Specifications for Plastic Collection System
 
-## Inputs:
+# Input and Output Specifications
 
-- **Plastic_Detect (P)**: 
-  - **Description**: Indicates if plastic is detected.
-  - **Value**: 
-    - `1` if plastic is detected
-    - `0` otherwise
+## Inputs
+- **Plastic_Detect (P)**: `1` if plastic detected, `0` otherwise.
+- **Obstacle_Detect (O)**: `1` if obstacle detected, `0` otherwise.
+- **Bin_Full (BF)**: `1` if bin is full, `0` otherwise.
+- **Self-Diagnostic Check (R)**: `1` if system passes self-diagnosis, `0` otherwise.
+- **Reset (RST)**: `1` if reset button pressed, `0` otherwise.
+- **Bin_Empty (BE)**: `1` if bin has been emptied, `0` otherwise.
 
-- **Obstacle_Detect (O)**: 
-  - **Description**: Indicates if an obstacle is detected.
-  - **Value**: 
-    - `1` if an obstacle is detected
-    - `0` otherwise
+## Outputs
+- **State (S)**: Current system state (`Idle`, `Collecting`, `Obstacle`, `Bin Full`).
+- **Plastic_Count_Display (PCD)**: Current count of collected plastics (4-bit).
+- **Bin_Full_LED (BLED)**: `1` if bin full (LED lit), `0` otherwise.
+- **Obstacle_LED (OLED)**: `1` if obstacle detected (LED lit), `0` otherwise.
+- **Collect_Mech_Active (CMA)**: `1` if collection mechanism active, `0` otherwise.
 
-- **Bin_Full (BF)**: 
-  - **Description**: Indicates if the bin is full.
-  - **Value**: 
-    - `1` if the bin is full
-    - `0` otherwise
-
-- **Self-diagnostic check (R)**: 
-  - **Description**: Indicates if the system passes the self-diagnostic check.
-  - **Value**: 
-    - `1` if the system does self diagnosis.
-    - `0` otherwise
-
-- **Reset (RST)**: 
-  - **Description**: Indicates if the reset button is pressed.
-  - **Value**: 
-    - `1` if the reset button is pressed
-    - `0` otherwise
-
-- **Bin_Empty (BE)**: 
-  - **Description**: Indicates if the bin is emptied after being full.
-  - **Value**: 
-    - `1` if the bin has been emptied
-    - `0` otherwise
-
-## Outputs:
-
-- **State (S)**: 
-  - **Description**: Represents the system's current state.
-  - **Possible Values**: 
-    - `Idle`
-    - `Collecting`
-    - `Obstacle`
-    - `Bin Full`
-
-- **Plastic_Count_Display (PCD)**: 
-  - **Description**: Current count of collected plastic items displayed on the 7-segment display.
-  - **Value**: 
-    - Shows the count of collected plastics (4-bit register).
-
-- **Bin_Full_LED (BLED)**: 
-  - **Description**: Indicates if the bin is full with the LED lit.
-  - **Value**: 
-    - `1` if the bin is full and LED is lit
-    - `0` otherwise
-
-- **Obstacle_LED (OLED)**: 
-  - **Description**: Indicates if an obstacle is detected with the LED lit.
-  - **Value**: 
-    - `1` if the obstacle is detected and LED is lit
-    - `0` otherwise
-
-- **Collect_Mech_Active (CMA)**: 
-  - **Description**: Indicates if the collection mechanism is active.
-  - **Value**: 
-    - `1` if the collection mechanism is active
-    - `0` otherwise
 
 # Truth Table for Plastic Collection System
 
@@ -365,8 +231,20 @@ Control Logic Block: Manages the overall system logic.
 
 7. **Bin Emptied (BF = 1, BE = 1):** Once the bin is emptied, the system resets the plastic count to zero and returns to the **Idle** state, ready to begin collection again.
 
+</details>
 
+### Flowchart
+<details>
+  <summary>Detail</summary>
+	
+</details>
 
+### State Diagram
+<details>
+  <summary>Detail</summary>
+	
+</details>
+	
 </details>
 
 <!-- Fifth Section -->
