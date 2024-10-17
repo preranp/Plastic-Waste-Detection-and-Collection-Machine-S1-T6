@@ -236,13 +236,13 @@ This system is designed to efficiently collect plastic items while ensuring oper
 ### Flowchart
 <details>
   <summary>Detail</summary>
-	
+	 <img src="[Snapshots/ddsnew.jpg](https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/flowchart.jpg)">
 </details>
 
 ### State Diagram
 <details>
   <summary>Detail</summary>
-	
+	 <img src="[Snapshots/ddsnew.jpg](https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/state%20diagram%20FSM.jpg)">
 </details>
 	
 </details>
