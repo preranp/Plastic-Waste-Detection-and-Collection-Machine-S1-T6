@@ -621,7 +621,7 @@ module Plastic_Collection_System_tb;
             7'b1111000: decoded_plastic_count = 7;  // '7'
             7'b0000000: decoded_plastic_count = 8;  // '8'
             7'b0010000: decoded_plastic_count = 9;  // '9'
-            default: decoded_plastic_count = 10;    // Error state
+            default: decoded_plastic_count = 10;    // Bin Full 
         endcase
     end
 
@@ -716,6 +716,12 @@ module Plastic_Collection_System_tb;
 endmodule
 
 ```
+
+# Output for some testcases
+
+
+<img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/verilog%20output.png">
+
 
 
  </details>
