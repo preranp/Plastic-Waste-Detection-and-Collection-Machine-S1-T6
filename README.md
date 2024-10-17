@@ -252,6 +252,29 @@ This system is designed to efficiently collect plastic items while ensuring oper
 <details>
   <summary>Detail</summary>
 
+  # Plastic Collection System
+
+This project implements a digital Finite State Machine (FSM) for a Plastic Collection System that detects, collects, and counts plastics. It uses combinational and sequential circuits to manage the collection process and handles obstacle detection and bin status.
+
+| State of FSM | q2 | q1 | q0 |
+|--------------|----|----|----|
+| IDLE         |  0 |  0 |  0 |
+| Collecting   |  0 |  0 |  1 |
+| Obstacle     |  0 |  1 |  0 |
+| Bin Full     |  0 |  1 |  1 |
+
+## Instructions
+
+1. **Reset Circuit**: Click the reset button to initialize the system.
+2. **Plastic Detected**: If plastic is detected, turn on the 'plastic detected' switch and apply a clock pulse:
+   - Apply the clock pulse once to show collection state.
+   - Apply it twice to increase the plastic count.
+3. **Obstacle Handling**: If an obstacle is detected, turn on the 'obstacle detected' switch.
+4. **Active Collection LED**: The 'active collection' LED lights up for every plastic collected.
+5. **Bin Full LED**: The 'bin full' LED lights up when the bin is full.
+6. **Clock Application**: Apply the clock twice the number of time seted. After that, use the reset button to restart the system.
+7. **Plastic Count**: The plastic count is displayed on the 7-segment display and indicates the number of plastics collected.
+
 # Main circuit
 
 <img src="https://github.com/preranp/Plastic-Waste-Detection-and-Collection-Machine-S1-T6/blob/main/Snapshots/S1-T6_logisim.jpg">
