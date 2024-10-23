@@ -125,7 +125,7 @@ The Plastic Collection System automates the collection of plastic items while ad
     - **System Ready**: Indicates successful diagnostics.
     - **Collection Active**: Indicates collection feasibility.
     - **Bin Full**: Lights up when the bin is full.
-    - **Obstacle**: Lights up when an obstacle is detected.
+    - **Time Over**: Lights up when an alloted time is over.
     - **7-Segment Display**: Shows the current plastic count.
 </details>
 
