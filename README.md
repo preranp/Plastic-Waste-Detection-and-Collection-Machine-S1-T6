@@ -134,11 +134,11 @@ The Plastic Collection System automates the collection of plastic items while ad
   <summary>Detail</summary>
 
 ### 1. System Initialization
-- **Components:** External Reset Button, Flip-Flop
+- **Components:** External Reset Button, D - Flip-Flop
 - **Purpose:** Resets counters and FSM to an idle state at startup.
 
 ### 2. Plastic Detection and Collection
-- **Components:** Plastic Sensor, AND Gate, Flip-Flops (FSM), Counter
+- **Components:** Plastic Sensor Input, AND Gate, D - Flip-Flops (FSM), Counter
 - **Purpose:** Detects plastic and transitions from IDLE to COLLECTING state.
 
 ### 3. Plastic Count and Display
@@ -150,23 +150,23 @@ The Plastic Collection System automates the collection of plastic items while ad
 - **Purpose:** Compares plastic count against a maximum value to signal when the bin is full.
 
 ### 5. Obstacle Detection and Handling
-- **Components:** Obstacle Sensor, Flip-Flops (FSM)
+- **Components:** Obstacle Sensor Input, D - Flip-Flops (FSM)
 - **Purpose:** Detects obstacles and transitions FSM to OBSTACLE state, pausing collection.
 
 ### 6. Self-Diagnostic Check
-- **Components:** AND/OR Gates
+- **Components:** Self-Diagnosis Check Input AND/NOR Gates
 - **Purpose:** Ensures system readiness by combining signals from various sensors.
 
 ### 7. FSM Control
-- **Components:** FSM, Flip-Flops
+- **Components:** FSM, D- Flip-Flops, AND/OR Gates
 - **Purpose:** Manages state transitions based on sensor inputs (plastic detected, bin full, obstacles).
 
 ### 8. Sequential Timing Circuit
-- **Components:** Timer, Flip-Flop
+- **Components:** Timer, Counter, Comparator
 - **Purpose:** Activates collection for a defined period before transitioning back to IDLE.
 
 ### 9. Collection Control Logic
-- **Components:** AND/OR Gates, Flip-Flops
+- **Components:** AND/OR Gates
 - **Purpose:** Activates the collection mechanism based on readiness, obstacles, and bin status.
 
 ### 10. User Feedback and Indicators
