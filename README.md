@@ -73,6 +73,10 @@ Design and implementation of an efficient machine using digital circuits that de
 
 12. **Diagnostic Output Indicator**
     - Indicates the status of the self-diagnostic check (system ready or not).
+   
+13. **Empty Bin Once Full**
+    - Empties bin through Input and restarts the machine for collection.
+
 
 </details>
 
